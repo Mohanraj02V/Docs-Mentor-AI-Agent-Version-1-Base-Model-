@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simplified Documentation - DocuMentor AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/highlight.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simplified Documentation</h1>
+            <p class="original-url">Original: <a href="{{ original_url }}" target="_blank">{{ original_url }}</a></p>
+            <div class="actions">
+                <a href="{% url 'download_result' processing_request.id %}" class="btn">Download as Markdown</a>
+                <a href="{% url 'index' %}" class="btn">Process Another</a>
+            </div>
+        </header>
+        
+        <div class="processing-info">
+            <p>Processed in {{ processing_request.processing_time|floatformat:2 }} seconds</p>
+        </div>
+        
+        <main class="documentation-content">
+            {{ processing_request.processed_content|safe }}
+        </main>
+    </div>
+</body>
+</html>

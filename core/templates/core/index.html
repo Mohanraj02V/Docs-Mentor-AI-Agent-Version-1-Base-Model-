@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}  <!-- ADD THIS LINE -->
+
+{% block title %}Simplify Technical Documentation - Documentor AI{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Simplify Technical Documentation</h2>
+        <p>AI-powered documentation simplification tool</p>
+    </div>
+    
+    <div class="card-body">
+        <form id="process-form">
+            {% csrf_token %}  <!-- This should be inside the form -->
+            <div class="form-group">
+                <label for="url-input">Documentation URL</label>
+                <input type="url" class="form-control" id="url-input" 
+                    placeholder="https://docs.djangoproject.com/en/5.2/topics/settings/" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="model-select">AI Model</label>
+                <select class="form-control" id="model-select">
+                    <option value="llama3.1:8b">Llama 3.1 8B</option>
+                    <option value="llama2:7b">Llama 2 7B</option>
+                    <option value="codellama:7b">CodeLlama 7B</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Simplify Documentation</button>
+        </form>
+        
+        <div id="loading" class="hidden mt-4">
+            <div class="progress">
+                <div id="progress-bar" class="progress-bar" role="progressbar" 
+                     style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <span id="progress-text">Starting...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="error" class="alert alert-danger hidden mt-3" role="alert"></div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h3>Supported Documentation Sites</h3>
+    <div class="supported-sites">
+        <span class="badge">PyTorch</span>
+        <span class="badge">Python</span>
+        <span class="badge">NumPy</span>
+        <span class="badge">Pandas</span>
+        <span class="badge">TensorFlow</span>
+        <span class="badge">scikit-learn</span>
+        <span class="badge">Django</span>
+        <span class="badge">Flask</span>
+        <span class="badge">Matplotlib</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'core/js/main.js' %}"></script>
+{% endblock %}

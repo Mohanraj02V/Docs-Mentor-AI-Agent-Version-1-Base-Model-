@@ -1,0 +1,24 @@
+<!-- templates/core/history.html -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Processing History - Documentor AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Your Processing History</h2>
+    
+    {% if requests %}
+        <div class="request-list">
+            {% for request in requests %}
+                <div class="request-item">
+                    <h4><a href="{% url 'result' request.id %}">{{ request.url }}</a></h4>
+                    <p>Status: {{ request.status }} | Created: {{ request.created_at }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No processing requests yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
